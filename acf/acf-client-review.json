@@ -1,0 +1,282 @@
+[
+    {
+        "key": "group_client_review_fields_v1",
+        "title": "Отзыв клиента",
+        "fields": [
+            {
+                "key": "field_client_review_tab_main",
+                "label": "Основное",
+                "name": "",
+                "aria-label": "",
+                "type": "tab",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "placement": "top",
+                "endpoint": 0
+            },
+            {
+                "key": "field_client_review_client_name",
+                "label": "Имя клиента",
+                "name": "review_client_name",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Например: Алексей и Дарья. Если пусто, будет использован заголовок записи.",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "33",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_client_review_object_meta",
+                "label": "Тип помещения / объекта",
+                "name": "review_object_meta",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Например: ЖК River Park 118 м².",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "33",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "placeholder": "ЖК River Park 118 м²",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_client_review_date",
+                "label": "Дата отзыва",
+                "name": "review_date",
+                "aria-label": "",
+                "type": "date_picker",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "34",
+                    "class": "",
+                    "id": ""
+                },
+                "display_format": "d F Y",
+                "return_format": "d F Y",
+                "first_day": 1
+            },
+            {
+                "key": "field_client_review_text",
+                "label": "Текст отзыва",
+                "name": "review_text",
+                "aria-label": "",
+                "type": "textarea",
+                "instructions": "Можно использовать переносы строк и базовый HTML.",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "rows": 6,
+                "placeholder": "",
+                "new_lines": "br"
+            },
+            {
+                "key": "field_client_review_related_object",
+                "label": "Связанный объект",
+                "name": "review_related_object",
+                "aria-label": "",
+                "type": "post_object",
+                "instructions": "Необязательно. Можно связать отзыв с объектом/проектом.",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "post_type": [
+                    "design_object"
+                ],
+                "post_status": [
+                    "publish"
+                ],
+                "taxonomy": "",
+                "return_format": "id",
+                "multiple": 0,
+                "allow_null": 1,
+                "bidirectional": 0,
+                "ui": 1
+            },
+            {
+                "key": "field_client_review_rating",
+                "label": "Оценка",
+                "name": "review_rating",
+                "aria-label": "",
+                "type": "number",
+                "instructions": "Необязательно.",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "25",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "min": 0,
+                "max": 5,
+                "placeholder": "",
+                "step": "0.1",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_client_review_featured",
+                "label": "Показывать в важных блоках",
+                "name": "review_featured",
+                "aria-label": "",
+                "type": "true_false",
+                "instructions": "Можно использовать позже для фильтрации избранных отзывов.",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "25",
+                    "class": "",
+                    "id": ""
+                },
+                "message": "",
+                "default_value": 0,
+                "ui": 1,
+                "ui_on_text": "Да",
+                "ui_off_text": "Нет"
+            },
+            {
+                "key": "field_client_review_tab_images",
+                "label": "Изображения",
+                "name": "",
+                "aria-label": "",
+                "type": "tab",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "placement": "top",
+                "endpoint": 0
+            },
+            {
+                "key": "field_client_review_before_image",
+                "label": "Фото до",
+                "name": "review_before_image",
+                "aria-label": "",
+                "type": "image",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "33",
+                    "class": "",
+                    "id": ""
+                },
+                "return_format": "id",
+                "library": "all",
+                "preview_size": "medium",
+                "min_width": "",
+                "min_height": "",
+                "min_size": "",
+                "max_width": "",
+                "max_height": "",
+                "max_size": "",
+                "mime_types": ""
+            },
+            {
+                "key": "field_client_review_after_image",
+                "label": "Фото после",
+                "name": "review_after_image",
+                "aria-label": "",
+                "type": "image",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "33",
+                    "class": "",
+                    "id": ""
+                },
+                "return_format": "id",
+                "library": "all",
+                "preview_size": "medium",
+                "min_width": "",
+                "min_height": "",
+                "min_size": "",
+                "max_width": "",
+                "max_height": "",
+                "max_size": "",
+                "mime_types": ""
+            },
+            {
+                "key": "field_client_review_preview_image",
+                "label": "Изображение карточки",
+                "name": "review_preview_image",
+                "aria-label": "",
+                "type": "image",
+                "instructions": "Если нужен отдельный кадр для карточек. Если пусто, используется фото после/до/миниатюра.",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "34",
+                    "class": "",
+                    "id": ""
+                },
+                "return_format": "id",
+                "library": "all",
+                "preview_size": "medium",
+                "min_width": "",
+                "min_height": "",
+                "min_size": "",
+                "max_width": "",
+                "max_height": "",
+                "max_size": "",
+                "mime_types": ""
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "post_type",
+                    "operator": "==",
+                    "value": "client_review"
+                }
+            ]
+        ],
+        "menu_order": 3,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": true,
+        "description": "Поля отзыва клиента для блоков и архивной страницы.",
+        "show_in_rest": 0
+    }
+]

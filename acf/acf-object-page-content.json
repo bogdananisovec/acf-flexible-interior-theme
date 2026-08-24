@@ -1,0 +1,612 @@
+[
+    {
+        "key": "group_object_page_content_v1",
+        "title": "Контент на странице объекта",
+        "fields": [
+            {
+                "key": "field_design_object_page_sections",
+                "label": "Блоки страницы объекта",
+                "name": "object_page_sections",
+                "aria-label": "",
+                "type": "flexible_content",
+                "instructions": "Добавляйте блоки в нужном порядке. Общие блоки можно заполнить вручную или скопировать с главной/другой страницы.",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "layouts": {
+                    "layout_design_object_content_objects": {
+                        "key": "layout_design_object_content_objects",
+                        "name": "objects",
+                        "label": "Объекты",
+                        "display": "block",
+                        "sub_fields": [
+                            {
+                                "key": "field_design_object_content_objects_source_mode",
+                                "label": "Источник данных",
+                                "name": "source_mode",
+                                "type": "select",
+                                "instructions": "Можно заполнить блок вручную или взять такой же блок с главной страницы.",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "50",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "choices": {
+                                    "own": "Свои данные",
+                                    "home": "С главной страницы"
+                                },
+                                "default_value": "own",
+                                "return_format": "value",
+                                "multiple": 0,
+                                "allow_null": 0,
+                                "ui": 0,
+                                "ajax": 0,
+                                "placeholder": ""
+                            },
+                            {
+                                "key": "field_design_object_content_objects_source_home_section_id",
+                                "label": "Название группы / section_id",
+                                "name": "source_home_section_id",
+                                "type": "text",
+                                "instructions": "Необязательно. Используется, если на главной несколько блоков объектов.",
+                                "required": 0,
+                                "conditional_logic": [
+                                    [
+                                        {
+                                            "field": "field_design_object_content_objects_source_mode",
+                                            "operator": "==",
+                                            "value": "home"
+                                        }
+                                    ]
+                                ],
+                                "wrapper": {
+                                    "width": "50",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "default_value": "",
+                                "maxlength": "",
+                                "placeholder": "",
+                                "prepend": "",
+                                "append": ""
+                            },
+                            {
+                                "key": "field_design_object_content_objects_clone",
+                                "label": "Настройки блока",
+                                "name": "",
+                                "type": "clone",
+                                "instructions": "",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "clone": [
+                                    "field_article_objects_admin_title",
+                                    "field_article_objects_section_id",
+                                    "field_article_objects_section_class",
+                                    "field_article_objects_hide_section",
+                                    "field_article_objects_title",
+                                    "field_article_objects_text",
+                                    "field_article_objects_source",
+                                    "field_article_objects_count",
+                                    "field_article_objects_type",
+                                    "field_article_objects_button_id",
+                                    "field_article_objects_button_text",
+                                    "field_article_objects_selected"
+                                ],
+                                "display": "seamless",
+                                "layout": "block",
+                                "prefix_label": 0,
+                                "prefix_name": 0
+                            }
+                        ],
+                        "min": "",
+                        "max": ""
+                    },
+                    "layout_design_object_content_faq": {
+                        "key": "layout_design_object_content_faq",
+                        "name": "faq",
+                        "label": "FAQ",
+                        "display": "block",
+                        "sub_fields": [
+                            {
+                                "key": "field_design_object_content_faq_clone",
+                                "label": "FAQ",
+                                "name": "",
+                                "type": "clone",
+                                "instructions": "",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "clone": [
+                                    "field_article_faq_admin_title",
+                                    "field_article_faq_section_id",
+                                    "field_article_faq_section_class",
+                                    "field_article_faq_hide_section",
+                                    "field_article_faq_source_mode",
+                                    "field_article_faq_source_page_id",
+                                    "field_article_faq_source_home_section_id",
+                                    "field_article_faq_title",
+                                    "field_article_faq_items"
+                                ],
+                                "display": "seamless",
+                                "layout": "block",
+                                "prefix_label": 0,
+                                "prefix_name": 0
+                            }
+                        ],
+                        "min": "",
+                        "max": ""
+                    },
+                    "layout_design_object_content_cta": {
+                        "key": "layout_design_object_content_cta",
+                        "name": "cta",
+                        "label": "CTA",
+                        "display": "block",
+                        "sub_fields": [
+                            {
+                                "key": "field_design_object_content_cta_clone",
+                                "label": "CTA",
+                                "name": "",
+                                "type": "clone",
+                                "instructions": "",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "clone": [
+                                    "field_article_cta_admin_title",
+                                    "field_article_cta_section_id",
+                                    "field_article_cta_section_class",
+                                    "field_article_cta_hide_section",
+                                    "field_article_cta_source_mode",
+                                    "field_article_cta_source_page_id",
+                                    "field_article_cta_source_home_section_id",
+                                    "field_article_cta_title",
+                                    "field_article_cta_text",
+                                    "field_article_cta_background_image",
+                                    "field_article_cta_side_image",
+                                    "field_article_cta_form",
+                                    "field_article_cta_button_id",
+                                    "field_article_cta_button_text"
+                                ],
+                                "display": "seamless",
+                                "layout": "block",
+                                "prefix_label": 0,
+                                "prefix_name": 0
+                            }
+                        ],
+                        "min": "",
+                        "max": ""
+                    },
+                    "layout_design_object_content_note_block": {
+                        "key": "layout_design_object_content_note_block",
+                        "name": "note_block",
+                        "label": "Примечание",
+                        "display": "block",
+                        "sub_fields": [
+                            {
+                                "key": "field_design_object_content_note_block_clone",
+                                "label": "Примечание",
+                                "name": "",
+                                "type": "clone",
+                                "instructions": "",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "clone": [
+                                    "field_article_note_block_admin_title",
+                                    "field_article_note_block_section_id",
+                                    "field_article_note_block_section_class",
+                                    "field_article_note_block_hide_section",
+                                    "field_article_note_block_source_mode",
+                                    "field_article_note_block_source_page_id",
+                                    "field_article_note_block_source_home_section_id",
+                                    "field_article_note_block_title",
+                                    "field_article_note_block_items"
+                                ],
+                                "display": "seamless",
+                                "layout": "block",
+                                "prefix_label": 0,
+                                "prefix_name": 0
+                            }
+                        ],
+                        "min": "",
+                        "max": ""
+                    },
+                    "layout_design_object_content_search_queries_block": {
+                        "key": "layout_design_object_content_search_queries_block",
+                        "name": "search_queries_block",
+                        "label": "Вы можете нас найти по этим запросам",
+                        "display": "block",
+                        "sub_fields": [
+                            {
+                                "key": "field_design_object_content_search_queries_block_clone",
+                                "label": "Поисковые запросы",
+                                "name": "",
+                                "type": "clone",
+                                "instructions": "",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "clone": [
+                                    "field_article_search_queries_block_admin_title",
+                                    "field_article_search_queries_block_section_id",
+                                    "field_article_search_queries_block_section_class",
+                                    "field_article_search_queries_block_hide_section",
+                                    "field_article_search_queries_block_source_mode",
+                                    "field_article_search_queries_block_source_page_id",
+                                    "field_article_search_queries_block_source_home_section_id",
+                                    "field_article_search_queries_block_title",
+                                    "field_article_search_queries_block_items"
+                                ],
+                                "display": "seamless",
+                                "layout": "block",
+                                "prefix_label": 0,
+                                "prefix_name": 0
+                            }
+                        ],
+                        "min": "",
+                        "max": ""
+                    },
+                    "layout_design_object_content_related_queries_block": {
+                        "key": "layout_design_object_content_related_queries_block",
+                        "name": "related_queries_block",
+                        "label": "Возможно вас заинтересует еще",
+                        "display": "block",
+                        "sub_fields": [
+                            {
+                                "key": "field_design_object_content_related_queries_block_clone",
+                                "label": "Связанные запросы",
+                                "name": "",
+                                "type": "clone",
+                                "instructions": "",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "clone": [
+                                    "field_article_related_queries_block_admin_title",
+                                    "field_article_related_queries_block_section_id",
+                                    "field_article_related_queries_block_section_class",
+                                    "field_article_related_queries_block_hide_section",
+                                    "field_article_related_queries_block_source_mode",
+                                    "field_article_related_queries_block_source_page_id",
+                                    "field_article_related_queries_block_source_home_section_id",
+                                    "field_article_related_queries_block_title",
+                                    "field_article_related_queries_block_items"
+                                ],
+                                "display": "seamless",
+                                "layout": "block",
+                                "prefix_label": 0,
+                                "prefix_name": 0
+                            }
+                        ],
+                        "min": "",
+                        "max": ""
+                    },
+                    "layout_design_object_content_repair_prices": {
+                        "key": "layout_design_object_content_repair_prices",
+                        "name": "repair_prices",
+                        "label": "Цены на ремонт",
+                        "display": "block",
+                        "sub_fields": [
+                            {
+                                "key": "field_design_object_content_repair_prices_common_clone",
+                                "label": "Настройки секции",
+                                "name": "",
+                                "type": "clone",
+                                "instructions": "",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "clone": [
+                                    "field_article_objects_admin_title",
+                                    "field_article_objects_section_id",
+                                    "field_article_objects_section_class",
+                                    "field_article_objects_hide_section"
+                                ],
+                                "display": "seamless",
+                                "layout": "block",
+                                "prefix_label": 0,
+                                "prefix_name": 0
+                            },
+                            {
+                                "key": "field_design_object_content_repair_prices_title",
+                                "label": "Заголовок",
+                                "name": "title",
+                                "type": "textarea",
+                                "instructions": "Допускаются span и переносы строк.",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "100",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "default_value": "",
+                                "maxlength": "",
+                                "rows": 2,
+                                "placeholder": "Цены на ремонт квартир в Москве",
+                                "new_lines": "br"
+                            },
+                            {
+                                "key": "field_design_object_content_repair_prices_rows",
+                                "label": "Строки цен",
+                                "name": "rows",
+                                "type": "repeater",
+                                "instructions": "",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "100",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "layout": "table",
+                                "pagination": 0,
+                                "min": 0,
+                                "max": 0,
+                                "collapsed": "field_design_object_content_repair_prices_row_label",
+                                "button_label": "Добавить строку",
+                                "rows_per_page": 20,
+                                "sub_fields": [
+                                    {
+                                        "key": "field_design_object_content_repair_prices_row_label",
+                                        "label": "Услуга",
+                                        "name": "label",
+                                        "type": "text",
+                                        "required": 0,
+                                        "conditional_logic": 0,
+                                        "wrapper": {
+                                            "width": "65",
+                                            "class": "",
+                                            "id": ""
+                                        },
+                                        "default_value": "",
+                                        "maxlength": "",
+                                        "placeholder": "Ремонт квартир",
+                                        "prepend": "",
+                                        "append": "",
+                                        "parent_repeater": "field_design_object_content_repair_prices_rows"
+                                    },
+                                    {
+                                        "key": "field_design_object_content_repair_prices_row_value",
+                                        "label": "Цена",
+                                        "name": "value",
+                                        "type": "text",
+                                        "required": 0,
+                                        "conditional_logic": 0,
+                                        "wrapper": {
+                                            "width": "35",
+                                            "class": "",
+                                            "id": ""
+                                        },
+                                        "default_value": "",
+                                        "maxlength": "",
+                                        "placeholder": "от 60 000 руб. кв.м",
+                                        "prepend": "",
+                                        "append": "",
+                                        "parent_repeater": "field_design_object_content_repair_prices_rows"
+                                    }
+                                ]
+                            },
+                            {
+                                "key": "field_design_object_content_repair_prices_button_id",
+                                "label": "Глобальная кнопка",
+                                "name": "button_id",
+                                "type": "select",
+                                "instructions": "Список заполняется из глобальных кнопок.",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "50",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "choices": {},
+                                "default_value": false,
+                                "return_format": "value",
+                                "multiple": 0,
+                                "allow_null": 1,
+                                "ui": 1,
+                                "ajax": 0,
+                                "placeholder": "Выберите кнопку"
+                            },
+                            {
+                                "key": "field_design_object_content_repair_prices_button_text",
+                                "label": "Текст кнопки",
+                                "name": "button_text",
+                                "type": "text",
+                                "instructions": "Если заполнено, заменяет текст глобальной кнопки.",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "50",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "default_value": "",
+                                "maxlength": "",
+                                "placeholder": "Рассчитать стоимость",
+                                "prepend": "",
+                                "append": ""
+                            }
+                        ],
+                        "min": "",
+                        "max": ""
+                    },
+                    "layout_design_object_content_project_example_form": {
+                        "key": "layout_design_object_content_project_example_form",
+                        "name": "project_example_form",
+                        "label": "Пример реального дизайн-проекта",
+                        "display": "block",
+                        "sub_fields": [
+                            {
+                                "key": "field_design_object_content_project_example_common_clone",
+                                "label": "Настройки секции",
+                                "name": "",
+                                "type": "clone",
+                                "instructions": "",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "clone": [
+                                    "field_article_objects_admin_title",
+                                    "field_article_objects_section_id",
+                                    "field_article_objects_section_class",
+                                    "field_article_objects_hide_section"
+                                ],
+                                "display": "seamless",
+                                "layout": "block",
+                                "prefix_label": 0,
+                                "prefix_name": 0
+                            },
+                            {
+                                "key": "field_design_object_content_project_example_title",
+                                "label": "Заголовок",
+                                "name": "title",
+                                "type": "textarea",
+                                "instructions": "",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "60",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "default_value": "",
+                                "maxlength": "",
+                                "rows": 2,
+                                "placeholder": "Получите пример реального дизайн-проекта квартиры",
+                                "new_lines": "br"
+                            },
+                            {
+                                "key": "field_design_object_content_project_example_image",
+                                "label": "Изображение",
+                                "name": "image",
+                                "type": "image",
+                                "instructions": "",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "40",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "return_format": "id",
+                                "library": "all",
+                                "preview_size": "medium",
+                                "min_width": "",
+                                "min_height": "",
+                                "min_size": "",
+                                "max_width": "",
+                                "max_height": "",
+                                "max_size": "",
+                                "mime_types": ""
+                            },
+                            {
+                                "key": "field_design_object_content_project_example_text",
+                                "label": "Текст над формой",
+                                "name": "text",
+                                "type": "textarea",
+                                "instructions": "",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "100",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "default_value": "",
+                                "maxlength": "",
+                                "rows": 3,
+                                "placeholder": "",
+                                "new_lines": "br"
+                            },
+                            {
+                                "key": "field_design_object_content_project_example_form_clone",
+                                "label": "Кастомная форма",
+                                "name": "",
+                                "type": "clone",
+                                "instructions": "",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "clone": [
+                                    "field_article_cta_form"
+                                ],
+                                "display": "seamless",
+                                "layout": "block",
+                                "prefix_label": 0,
+                                "prefix_name": 0
+                            }
+                        ],
+                        "min": "",
+                        "max": ""
+                    }
+                },
+                "button_label": "Добавить блок",
+                "min": "",
+                "max": ""
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "options_page",
+                    "operator": "==",
+                    "value": "object-page-content"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": true,
+        "description": "Дополнительные блоки, которые выводятся на странице объекта.",
+        "show_in_rest": 0
+    }
+]

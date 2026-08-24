@@ -1,0 +1,407 @@
+[
+    {
+        "key": "group_design_object_fields_v1",
+        "title": "Объект",
+        "fields": [
+            {
+                "key": "field_design_object_tab_card",
+                "label": "Карточка объекта",
+                "name": "",
+                "aria-label": "",
+                "type": "tab",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "placement": "top",
+                "endpoint": 0
+            },
+            {
+                "key": "field_design_object_card_image",
+                "label": "Изображение карточки",
+                "name": "object_card_image",
+                "aria-label": "",
+                "type": "image",
+                "instructions": "Используется в списках объектов и блоках на страницах. Если пусто, будет использована миниатюра записи.",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "33",
+                    "class": "",
+                    "id": ""
+                },
+                "return_format": "id",
+                "library": "all",
+                "preview_size": "medium",
+                "min_width": "",
+                "min_height": "",
+                "min_size": "",
+                "max_width": "",
+                "max_height": "",
+                "max_size": "",
+                "mime_types": ""
+            },
+            {
+                "key": "field_design_object_card_badge",
+                "label": "Бейдж карточки",
+                "name": "object_card_badge",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Например: Реализованный проект.",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "33",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_design_object_card_text",
+                "label": "Краткое описание",
+                "name": "object_card_text",
+                "aria-label": "",
+                "type": "textarea",
+                "instructions": "Короткий текст для карточки объекта.",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "34",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "rows": 3,
+                "placeholder": "",
+                "new_lines": "br"
+            },
+            {
+                "key": "field_design_object_area",
+                "label": "Площадь",
+                "name": "object_area",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Например: 132 м².",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "25",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "placeholder": "132 м²",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_design_object_repair_budget",
+                "label": "Бюджет ремонта",
+                "name": "object_repair_budget",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Например: 8.7 млн ₽.",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "25",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "placeholder": "8.7 млн ₽",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_design_object_design_duration",
+                "label": "Срок проектирования",
+                "name": "object_design_duration",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Например: 47 дней.",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "25",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "placeholder": "47 дней",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_design_object_realization_duration",
+                "label": "Срок реализации",
+                "name": "object_realization_duration",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Например: 6 месяцев.",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "25",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "placeholder": "6 месяцев",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_design_object_tab_single",
+                "label": "Страница объекта",
+                "name": "",
+                "aria-label": "",
+                "type": "tab",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "placement": "top",
+                "endpoint": 0
+            },
+            {
+                "key": "field_design_object_hero_image",
+                "label": "Изображение первого экрана",
+                "name": "object_hero_image",
+                "aria-label": "",
+                "type": "image",
+                "instructions": "Большое изображение вверху страницы объекта.",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "40",
+                    "class": "",
+                    "id": ""
+                },
+                "return_format": "id",
+                "library": "all",
+                "preview_size": "medium",
+                "min_width": "",
+                "min_height": "",
+                "min_size": "",
+                "max_width": "",
+                "max_height": "",
+                "max_size": "",
+                "mime_types": ""
+            },
+            {
+                "key": "field_design_object_hero_title",
+                "label": "Заголовок первого экрана",
+                "name": "object_hero_title",
+                "aria-label": "",
+                "type": "textarea",
+                "instructions": "Если пусто, будет использован заголовок записи.",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "60",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "rows": 2,
+                "placeholder": "",
+                "new_lines": "br"
+            },
+            {
+                "key": "field_design_object_metrics",
+                "label": "Метрики первого экрана",
+                "name": "object_metrics",
+                "aria-label": "",
+                "type": "repeater",
+                "instructions": "Например: Тип объекта / Дом, Площадь / 132 м², Ремонт / 8.7 млн ₽.",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "layout": "table",
+                "pagination": 0,
+                "min": 0,
+                "max": 0,
+                "collapsed": "field_design_object_metric_label",
+                "button_label": "Добавить метрику",
+                "rows_per_page": 20,
+                "sub_fields": [
+                    {
+                        "key": "field_design_object_metric_label",
+                        "label": "Подпись",
+                        "name": "label",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "50",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "maxlength": "",
+                        "placeholder": "Площадь",
+                        "prepend": "",
+                        "append": "",
+                        "parent_repeater": "field_design_object_metrics"
+                    },
+                    {
+                        "key": "field_design_object_metric_value",
+                        "label": "Значение",
+                        "name": "value",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "50",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "maxlength": "",
+                        "placeholder": "132 м²",
+                        "prepend": "",
+                        "append": "",
+                        "parent_repeater": "field_design_object_metrics"
+                    }
+                ]
+            },
+            {
+                "key": "field_design_object_tab_gallery",
+                "label": "Галерея помещений",
+                "name": "",
+                "aria-label": "",
+                "type": "tab",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "placement": "top",
+                "endpoint": 0
+            },
+            {
+                "key": "field_design_object_gallery_sections",
+                "label": "Секции галереи",
+                "name": "object_gallery_sections",
+                "aria-label": "",
+                "type": "repeater",
+                "instructions": "Для блоков вроде: Кухня-гостиная, Спальня, Санузел.",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "layout": "block",
+                "pagination": 0,
+                "min": 0,
+                "max": 0,
+                "collapsed": "field_design_object_gallery_section_title",
+                "button_label": "Добавить секцию",
+                "rows_per_page": 20,
+                "sub_fields": [
+                    {
+                        "key": "field_design_object_gallery_section_title",
+                        "label": "Заголовок секции",
+                        "name": "title",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "30",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "maxlength": "",
+                        "placeholder": "Кухня-гостиная",
+                        "prepend": "",
+                        "append": "",
+                        "parent_repeater": "field_design_object_gallery_sections"
+                    },
+                    {
+                        "key": "field_design_object_gallery_section_images",
+                        "label": "Изображения",
+                        "name": "images",
+                        "aria-label": "",
+                        "type": "gallery",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "70",
+                            "class": "",
+                            "id": ""
+                        },
+                        "return_format": "id",
+                        "library": "all",
+                        "min": "",
+                        "max": "",
+                        "min_width": "",
+                        "min_height": "",
+                        "min_size": "",
+                        "max_width": "",
+                        "max_height": "",
+                        "max_size": "",
+                        "mime_types": "",
+                        "insert": "append",
+                        "preview_size": "thumbnail",
+                        "parent_repeater": "field_design_object_gallery_sections"
+                    }
+                ]
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "post_type",
+                    "operator": "==",
+                    "value": "design_object"
+                }
+            ]
+        ],
+        "menu_order": 2,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": true,
+        "description": "Поля объекта, карточки объекта и страницы объекта.",
+        "show_in_rest": 0
+    }
+]

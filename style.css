@@ -1,0 +1,101 @@
+/*!
+Theme Name: design-interera
+Description: Custom WordPress theme for interior design websites.
+Version: 1.0.0
+Requires PHP: 7.4
+Text Domain: design-interera
+*/
+
+/* Base */
+:root {
+	--color-bg: #f7f1e8;
+	--color-bg-secondary: #d8c8b3;
+	--color-neutral: #a48e7c;
+	--color-brand: #8d9772;
+	--color-accent: #b86f53;
+	--color-text: #3a322d;
+	--color-white: #fff;
+	--color-black: #151515;
+	--font-family: "Manrope", Arial, Helvetica, sans-serif;
+	--second-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+}
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+body {
+	background: var(--color-bg);
+	color: var(--color-text);
+	font-family: var(--font-family);
+	margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	font-family: var(--second-family);
+	font-weight: 400;
+	margin: 0;
+}
+
+p {
+	margin-top: 0;
+}
+
+a {
+	color: inherit;
+}
+
+img {
+	height: auto;
+	max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+	font: inherit;
+}
+.container {
+	margin: 0 auto;
+	max-width: 1360px;
+	padding: 0 10px;
+	width: 100%;
+}
+.screen-reader-text {
+	border: 0;
+	clip: rect(1px, 1px, 1px, 1px);
+	clip-path: inset(50%);
+	height: 1px;
+	margin: -1px;
+	overflow: hidden;
+	padding: 0;
+	position: absolute !important;
+	width: 1px;
+	word-wrap: normal !important;
+}
+
+.screen-reader-text:focus {
+	background-color: #f1f1f1;
+	box-shadow: 0 0 2px 2px rgba(0, 0, 0, 0.6);
+	clip: auto !important;
+	clip-path: none;
+	color: #21759b;
+	display: block;
+	font-size: 0.875rem;
+	font-weight: 700;
+	height: auto;
+	left: 5px;
+	line-height: normal;
+	padding: 15px 23px 14px;
+	text-decoration: none;
+	top: 5px;
+	width: auto;
+	z-index: 100000;
+}

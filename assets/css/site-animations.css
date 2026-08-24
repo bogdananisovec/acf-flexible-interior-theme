@@ -1,0 +1,566 @@
+/*
+ * Homepage motion layer — companion styles for site-animations.js.
+ *
+ * Optional by design: this file never hides content on its own.
+ * Every rule is gated behind a class that JavaScript adds only after
+ * GSAP + ScrollTrigger initialize successfully (.sa-ready, .sa-lines,
+ * .sa-steps-ready). Without JS the static stylesheet wins everywhere.
+ */
+
+/* ------------------------------------------------------------------
+ * Cinematic intro curtain. Built and removed at runtime by JS; these
+ * rules only ever apply while the .sa-intro element exists in the DOM.
+ * ------------------------------------------------------------------ */
+.sa-intro-active {
+	overflow: hidden;
+}
+
+/* ------------------------------------------------------------------
+ * Page-transition veil. Arrival: the html class is set by an inline
+ * head script BEFORE first paint, and the overlay fades out in pure
+ * CSS — pages hand off through cream instead of flashing white.
+ * Exit: .sa-veil is injected and faded in by JS on internal clicks.
+ * ------------------------------------------------------------------ */
+html.sa-arriving body::before {
+	animation: sa-veil-out 0.5s ease 0.12s forwards;
+	background: var(--color-bg, #f7f1e8);
+	content: '';
+	inset: 0;
+	pointer-events: none;
+	position: fixed;
+	z-index: 9998;
+}
+
+@keyframes sa-veil-out {
+	to {
+		opacity: 0;
+		visibility: hidden;
+	}
+}
+
+.sa-veil {
+	background: var(--color-bg, #f7f1e8);
+	inset: 0;
+	opacity: 0;
+	pointer-events: none;
+	position: fixed;
+	z-index: 9998;
+}
+
+/* ------------------------------------------------------------------
+ * Pointer craft — trailing accent ring cursor + portfolio hover.
+ * All gated behind runtime classes; native cursor is never hidden.
+ * ------------------------------------------------------------------ */
+.sa-cursor {
+	border: 1px solid var(--color-accent);
+	border-radius: 50%;
+	height: 34px;
+	left: 0;
+	pointer-events: none;
+	position: fixed;
+	top: 0;
+	transition:
+		width 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+		height 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+		background-color 0.3s ease,
+		border-color 0.3s ease;
+	width: 34px;
+	will-change: transform;
+	z-index: 9000;
+}
+
+.sa-cursor--active {
+	background: rgba(184, 111, 83, 0.12);
+	height: 58px;
+	width: 58px;
+}
+
+/* Ring grows into a labelled badge over portfolio / compare zones. */
+.sa-cursor__label {
+	align-items: center;
+	color: var(--color-accent);
+	display: flex;
+	font-family: var(--font-family);
+	font-size: 11px;
+	font-weight: 600;
+	height: 100%;
+	inset: 0;
+	justify-content: center;
+	letter-spacing: 0.08em;
+	opacity: 0;
+	position: absolute;
+	text-transform: uppercase;
+	transition: opacity 0.25s ease;
+}
+
+.sa-cursor--label {
+	background: rgba(247, 241, 232, 0.92);
+	border-color: var(--color-accent);
+	height: 74px;
+	width: 74px;
+}
+
+.sa-cursor--label .sa-cursor__label {
+	opacity: 1;
+}
+
+/* Success check, drawn stroke by stroke inside the lead modal icon. */
+.sa-check {
+	display: block;
+	height: 62%;
+	margin: auto;
+	width: 62%;
+}
+
+.sa-check circle,
+.sa-check path {
+	fill: none;
+	stroke: #fff;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	stroke-width: 2.6;
+}
+
+.sa-check [pathLength] {
+	stroke-dasharray: 1;
+	stroke-dashoffset: 1;
+}
+
+/* Cards-grid drafting hover: tilt + lift shadow + outline trace. */
+.sa-cursor-on .cards-grid .cards-grid__item {
+	position: relative;
+	transition: box-shadow 0.45s ease;
+}
+
+.sa-cursor-on .cards-grid .cards-grid__item.sa-card-hover {
+	box-shadow: 0 24px 48px -20px rgba(58, 50, 45, 0.3);
+	z-index: 2;
+}
+
+/* Tariff cards: lift + shadow only — no position/outline changes so
+ * the theme's own absolutely-positioned decor keeps its geometry. */
+.sa-cursor-on .tariffs__item {
+	transition: none;
+}
+
+.sa-cursor-on .tariffs__item.sa-card-hover {
+	box-shadow: none;
+}
+
+/* While the animation layer owns the accordions, answers stay
+ * display:block and are collapsed via animated height instead. */
+.sa-anim .faq__answer,
+.sa-anim .seo-accordion__content {
+	display: block;
+}
+
+.sa-card-trace {
+	height: 100%;
+	inset: 0;
+	overflow: visible;
+	pointer-events: none;
+	position: absolute;
+	width: 100%;
+	z-index: 3;
+}
+
+.sa-card-trace rect {
+	fill: none;
+	stroke: var(--color-accent);
+	stroke-dasharray: 1;
+	stroke-dashoffset: 1;
+	stroke-width: 1.5;
+	vector-effect: non-scaling-stroke;
+}
+
+.sa-intro {
+	background: var(--color-bg);
+	inset: 0;
+	position: fixed;
+	z-index: 9999;
+}
+
+/* Full-screen villa wireframe that drafts itself in. */
+.sa-intro__wire {
+	display: block;
+	height: 96%;
+	left: 50%;
+	position: absolute;
+	top: 50%;
+	transform: translate(-50%, -50%);
+	width: 98%;
+	z-index: 1;
+}
+
+/* Portrait phones: the sheet crops at the sides so the villa reads
+ * large instead of floating as a small strip mid-screen. */
+@media (max-width: 767px) {
+	.sa-intro {
+		overflow: hidden;
+	}
+
+	.sa-intro__wire {
+		width: 165%;
+	}
+}
+
+.sa-intro__wire rect,
+.sa-intro__wire path,
+.sa-intro__wire circle,
+.sa-intro__wire line {
+	fill: none;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	vector-effect: non-scaling-stroke;
+}
+
+.sa-intro__wire .sa-plan-walls {
+	stroke: var(--color-text);
+	stroke-opacity: 0.9;
+	stroke-width: 1.6;
+}
+
+.sa-intro__wire .sa-plan-windows {
+	stroke: var(--color-neutral);
+	stroke-width: 1.1;
+}
+
+.sa-intro__wire .sa-plan-doors {
+	stroke: var(--color-accent);
+	stroke-width: 1.35;
+}
+
+.sa-intro__wire .sa-plan-furniture {
+	stroke: var(--color-text);
+	stroke-opacity: 0.5;
+	stroke-width: 1.05;
+}
+
+.sa-intro__wire .sa-plan-dims {
+	stroke: var(--color-neutral);
+	stroke-opacity: 0.6;
+	stroke-width: 0.85;
+}
+
+.sa-intro__wire .sa-plan-labels text {
+	fill: var(--color-neutral);
+	font-family: var(--font-family);
+	font-size: 15px;
+	letter-spacing: 0.18em;
+}
+
+/* Hide every plan stroke until JS drafts it in (pathLength-normalised). */
+.sa-intro__wire [pathLength] {
+	stroke-dasharray: 1;
+	stroke-dashoffset: 1;
+}
+
+/* Threshold flash — warm doorway light the camera crosses. */
+.sa-intro__flash {
+	background: radial-gradient(
+		circle at 50% 54%,
+		rgba(217, 141, 107, 0.95),
+		rgba(184, 111, 83, 0.4) 32%,
+		rgba(184, 111, 83, 0) 64%
+	);
+	inset: 0;
+	opacity: 0;
+	pointer-events: none;
+	position: absolute;
+	z-index: 3;
+}
+
+/* Drawing title block, upper-left like a real blueprint sheet header. */
+.sa-intro__titleblock {
+	left: clamp(24px, 5vw, 64px);
+	position: absolute;
+	top: clamp(112px, 18vh, 190px);
+	z-index: 2;
+}
+
+.sa-intro__tb-mask {
+	display: block;
+	overflow: hidden;
+}
+
+.sa-intro__tb {
+	display: block;
+	will-change: transform;
+}
+
+.sa-intro__tb--name {
+	color: var(--color-text);
+	font-family: var(--second-family);
+	font-size: clamp(28px, 4vw, 52px);
+	font-weight: 600;
+	line-height: 1.05;
+}
+
+.sa-intro__tb--sub {
+	color: var(--color-neutral);
+	font-family: var(--font-family);
+	font-size: 13px;
+	letter-spacing: 0.08em;
+	margin-top: 6px;
+	text-transform: uppercase;
+}
+
+/* ------------------------------------------------------------------
+ * Inner-page details: inked underlines, stamped values, sheen sweep.
+ * All elements are injected at runtime and removed on cleanup.
+ * ------------------------------------------------------------------ */
+.anchor-tabs__link {
+	position: relative;
+}
+
+.sa-tab-ink {
+	background: var(--color-accent);
+	bottom: 0;
+	display: block;
+	height: 1px;
+	left: 0;
+	pointer-events: none;
+	position: absolute;
+	right: 0;
+	transform: scaleX(0);
+	transform-origin: left center;
+}
+
+.anchor-tabs__link.sa-tab-active {
+	color: var(--color-accent);
+}
+
+/* Reading progress on longread pages. */
+.sa-read-line {
+	background: var(--color-accent);
+	display: block;
+	height: 2px;
+	left: 0;
+	pointer-events: none;
+	position: fixed;
+	right: 0;
+	top: 0;
+	transform: scaleX(0);
+	transform-origin: left center;
+	z-index: 9500;
+}
+
+.admin-bar .sa-read-line {
+	top: 32px;
+}
+
+.calculator__field {
+	position: relative;
+}
+
+.sa-field-ink {
+	background: var(--color-accent);
+	bottom: 0;
+	display: block;
+	height: 1px;
+	left: 0;
+	pointer-events: none;
+	position: absolute;
+	right: 0;
+	transform: scaleX(0);
+	transform-origin: left center;
+}
+
+/* Stamped figures animate as blocks. */
+.loss-table__row-value,
+.project-result__budget-value,
+.expert-cta__metric-value,
+.repair-prices__value {
+	display: inline-block;
+}
+
+/* Light sweep across the dark request panel. */
+.project-example-form__content {
+	overflow: hidden;
+	position: relative;
+}
+
+.sa-sheen {
+	background: linear-gradient(
+		115deg,
+		transparent 0%,
+		rgba(255, 255, 255, 0.1) 42%,
+		rgba(255, 255, 255, 0.26) 50%,
+		rgba(255, 255, 255, 0.1) 58%,
+		transparent 100%
+	);
+	inset: -40% -60%;
+	pointer-events: none;
+	position: absolute;
+}
+
+/* ------------------------------------------------------------------
+ * Heading line masks. .sa-lines is added by JS at split time; the
+ * padding/negative-margin pair keeps serif descenders un-clipped.
+ * ------------------------------------------------------------------ */
+.sa-lines br {
+	display: none;
+}
+
+.sa-lines .sa-line {
+	display: block;
+	margin-bottom: -0.18em;
+	overflow: hidden;
+	padding-bottom: 0.18em;
+}
+
+.sa-lines .sa-line-inner {
+	display: block;
+	transform-origin: left bottom;
+}
+
+/*
+ * The line wrappers are <span>s, so the theme's two-tone heading rules
+ * (`.title span { color: accent }`, some scoped at .section.page-home
+ * specificity) would otherwise repaint them and flatten both lines to the
+ * accent color. Keep the scaffolding color-transparent; the real accent
+ * <span> inside keeps its own themed color. !important is required to beat
+ * the section-scoped source rules.
+ */
+.sa-lines .sa-line,
+.sa-lines .sa-line-inner {
+	color: inherit !important;
+}
+
+/* ------------------------------------------------------------------
+ * Restrained perspective stages (desktop-scale values; harmless if
+ * the matching JS choreography is skipped on smaller screens).
+ * ------------------------------------------------------------------ */
+.sa-ready .tariffs.page-home .tariffs__items {
+	perspective: 1100px;
+}
+
+/* ------------------------------------------------------------------
+ * Steps: the drafting rule. The static border is replaced by a line
+ * that draws itself (--sa-rule is animated 0 → 1 by GSAP). Gated by
+ * .sa-steps-ready, which the steps scene adds only when it builds.
+ * ------------------------------------------------------------------ */
+.sa-steps-ready .steps.page-home .numbered-section__item-heading {
+	border-bottom-color: transparent;
+	position: relative;
+}
+
+.sa-steps-ready .steps.page-home .numbered-section__item-heading::after {
+	background: var(--color-bg-secondary);
+	bottom: -1px;
+	content: "";
+	height: 1px;
+	left: 0;
+	position: absolute;
+	right: 0;
+	transform: scaleX(var(--sa-rule, 1));
+	transform-origin: left center;
+}
+
+/* ------------------------------------------------------------------
+ * Button micro-interaction: a quiet lift with a softened shadow and
+ * the marker dot easing outward. Pointer devices only.
+ * ------------------------------------------------------------------ */
+@media (hover: hover) and (pointer: fine) {
+	.sa-ready .page-home .button,
+	.sa-ready .page-home .btn,
+	.sa-ready .page-home .objects__load-more {
+		transition:
+			background-color 0.4s ease,
+			border-color 0.4s ease,
+			box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+			color 0.4s ease,
+			transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.sa-ready .page-home .button::before,
+	.sa-ready .page-home .btn::before,
+	.sa-ready .page-home .objects__load-more::before {
+		transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.sa-ready .page-home .button:hover,
+	.sa-ready .page-home .btn:hover,
+	.sa-ready .page-home .button:focus-visible,
+	.sa-ready .page-home .btn:focus-visible {
+		box-shadow:
+			0 14px 30px rgba(58, 50, 45, 0.16),
+			0 4px 10px rgba(58, 50, 45, 0.1);
+		transform: translateY(-2px);
+	}
+
+	.sa-ready .page-home .button:hover::before,
+	.sa-ready .page-home .btn:hover::before,
+	.sa-ready .page-home .objects__load-more:hover::before {
+		transform: scale(1.4);
+	}
+
+	.sa-ready .page-home .button:active,
+	.sa-ready .page-home .btn:active {
+		transform: translateY(0);
+		transition-duration: 0.12s;
+	}
+
+	.sa-ready .hero .button:hover,
+	.sa-ready .hero .button:focus-visible,
+	.sa-ready .hero .btn:hover,
+	.sa-ready .hero .btn:focus-visible,
+	.sa-ready .hero--designer .hero__card-button:hover,
+	.sa-ready .hero--designer .hero__card-button:focus-visible,
+	.sa-ready .hero--designer .hero__card-link:hover,
+	.sa-ready .hero--designer .hero__card-link:focus-visible {
+		transform: none;
+	}
+
+	.sa-ready .hero .button:hover::before,
+	.sa-ready .hero .button:focus-visible::before,
+	.sa-ready .hero .btn:hover::before,
+	.sa-ready .hero .btn:focus-visible::before,
+	.sa-ready .hero--designer .hero__card-button:hover::before,
+	.sa-ready .hero--designer .hero__card-button:focus-visible::before,
+	.sa-ready .hero--designer .hero__card-link:hover::before,
+	.sa-ready .hero--designer .hero__card-link:focus-visible::before {
+		transform: none;
+	}
+
+	.sa-ready .page-home .before-after__button:hover,
+	.sa-ready .page-home .before-after__button:focus-visible,
+	.sa-ready .page-home .people__button:hover,
+	.sa-ready .page-home .people__button:focus-visible,
+	.sa-ready .page-home .tariffs__availability-button:hover,
+	.sa-ready .page-home .tariffs__availability-button:focus-visible,
+	.sa-ready .page-home .tariffs__features-more:hover,
+	.sa-ready .page-home .tariffs__features-more:focus-visible,
+	.sa-ready .page-home .tariffs__portfolio-link:hover,
+	.sa-ready .page-home .tariffs__portfolio-link:focus-visible {
+		background: transparent;
+		box-shadow: none;
+		filter: none;
+		transform: none;
+	}
+
+	.sa-ready .page-home .before-after__button:hover::before,
+	.sa-ready .page-home .before-after__button:focus-visible::before,
+	.sa-ready .page-home .people__button:hover::before,
+	.sa-ready .page-home .people__button:focus-visible::before,
+	.sa-ready .page-home .tariffs__availability-button:hover::before,
+	.sa-ready .page-home .tariffs__availability-button:focus-visible::before,
+	.sa-ready .page-home .tariffs__features-more:hover::before,
+	.sa-ready .page-home .tariffs__features-more:focus-visible::before {
+		transform: none;
+	}
+}
+
+/* ------------------------------------------------------------------
+ * Reduced motion: even if JS misses the media query for any reason,
+ * transitions from this layer collapse to imperceptible durations.
+ * ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+	.sa-ready .page-home *,
+	.sa-ready .page-home *::before,
+	.sa-ready .page-home *::after {
+		animation-duration: 0.01ms !important;
+		transition-delay: 0ms !important;
+		transition-duration: 0.01ms !important;
+	}
+}
