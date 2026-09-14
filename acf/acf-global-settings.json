@@ -1510,7 +1510,7 @@
                     "class": "",
                     "id": ""
                 },
-                "placeholder": "123456:ABC...",
+                "placeholder": "",
                 "prepend": "",
                 "append": ""
             },
@@ -1530,7 +1530,7 @@
                 },
                 "default_value": "",
                 "maxlength": "",
-                "placeholder": "-1001234567890",
+                "placeholder": "",
                 "prepend": "",
                 "append": ""
             },

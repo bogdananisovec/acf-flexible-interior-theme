@@ -1,58 +1,19 @@
-# ACF Flexible Interior Theme
+# Interior Design — Custom WordPress Theme
 
-[English](README.md) | Deutsch
+Individuelles WordPress-Theme für eine Interior-Design-Website mit flexibel pflegbaren Inhalten.
 
-## Überblick
+[English / Setup / Validierung](README.md) · [Portfolio](https://portfolio.bogdananisovec.workers.dev/)
 
-ACF Flexible Interior Theme ist ein bereinigter WordPress-Theme-Portfolio-Case mit Fokus auf wiederverwendbare ACF-Flexible-Content-Sektionen, redaktionsfreundliche Pflege, responsives Frontend und performantes Laden von Assets.
+## Mein Beitrag
 
-Dieses Repository ist eine bereinigte Portfolio-Version. Kundenspezifische Daten, Zugangsdaten, produktive Endpunkte und proprietäre Inhalte wurden entfernt oder durch Demo-Werte ersetzt.
+Komplette technische Umsetzung, ACF-Struktur, Frontend, Animationen und Formularanbindung. Etwa 80 % des visuellen Designs wurden von einem Designer bereitgestellt.
 
-## Meine Rolle
+## Schwerpunkte
 
-Ich habe die Theme-Architektur, das ACF-Rendering-System, wiederverwendbare Template Parts, responsives Frontend-Verhalten, AJAX/Formularlogik sowie Animations- und Performance-Entscheidungen umgesetzt.
+ACF Flexible Content, wiederverwendbare Sektionen, unterschiedliche Einstiegsbereiche und Scroll-Animation mit Bildsequenz.
 
-## Hauptfunktionen
+## Umfang dieser Veröffentlichung
 
-- Seitenaufbau über ACF Flexible Content.
-- Wiederverwendbare PHP-Sektionstemplates und Helper.
-- Globale Einstellungen und gemeinsame UI-Muster.
-- Responsives Frontend mit bedingtem Laden von Assets.
-- GSAP/Lenis-Interaktionsschicht als Code erhalten, produktive Frame-Assets für das öffentliche Demo reduziert.
-- AJAX/Formulare und Modal-Komponenten.
+ACF Pro muss separat installiert werden. Die produktive Datenbank und Kundeninhalte sind nicht enthalten.
 
-## Technologie-Stack
-
-WordPress, PHP, ACF, JavaScript, AJAX, GSAP, Lenis, GLightbox, CSS, responsive Frontend-Umsetzung.
-
-## Was dieses Repository zeigt
-
-- Architektur eines individuellen WordPress-Themes statt einer statischen Website.
-- ACF-gesteuerter Seitenbau mit wiederverwendbarer Render-Logik.
-- Figma-to-WordPress-orientierte Umsetzung mit responsiven Sektionen.
-- Performance-Entscheidungen wie conditional enqueueing und reduzierte öffentliche Medienlast.
-
-## Architektur / Implementation
-
-- `functions.php` registriert Theme-Setup und bedingte Assets.
-- `inc/` enthält Helper, Post Types, Formulare, ACF-Utilities und Renderer.
-- `template-parts/` enthält wiederverwendbare Sektionen und Content-Templates.
-- `acf/` enthält bereinigte ACF-JSON-Feldgruppen.
-- `assets/` enthält CSS/JS und minimale Demo-Medien.
-- `ARCHITECTURE.md` dokumentiert die technische Struktur.
-
-## Setup
-
-1. Theme nach `wp-content/themes/acf-flexible-interior-theme` kopieren.
-2. ACF Pro lokal installieren und aktivieren.
-3. Theme aktivieren.
-4. ACF JSON aus `acf/` synchronisieren.
-5. Für Screenshots synthetische Demo-Seiten und Medien anlegen.
-
-## Screenshots
-
-Nicht enthalten. Produktive Medien und kundenspezifische Visuals wurden entfernt oder reduziert.
-
-## Hinweise
-
-Das Repository bewahrt Architektur und Frontend-Umsetzung, entfernt aber private CRM-Integration, produktive Endpunkte und schwere Mediensequenzen.
+Dies ist eine eigenständige Portfolio-Kopie. Zugangsdaten, produktive Datenbanken und Kundenakten sind nicht enthalten. Technische Voraussetzungen, Startbefehle und Grenzen der Validierung stehen in der [englischen Dokumentation](README.md).

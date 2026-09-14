@@ -36,24 +36,14 @@ function design_interera_the_site_modal( $modal ) {
 	$phone_label       = $modal['phone_label'] ?? '';
 	$phone_placeholder = design_interera_home_has_value( $modal['phone_placeholder'] ?? '' ) ? $modal['phone_placeholder'] : '+7 (999) 999-99-99';
 	$show_phone        = ! array_key_exists( 'show_phone', $modal ) || ! empty( $modal['show_phone'] );
+	$messenger_label   = $modal['messenger_label'] ?? '';
+	$messengers        = design_interera_get_modal_messengers( $modal['messengers'] ?? array() );
 	$show_privacy      = ! array_key_exists( 'show_privacy', $modal ) || ! empty( $modal['show_privacy'] );
 	$privacy_text      = $modal['privacy_text'] ?? '';
-	$action_types      = is_array( $modal['action_types'] ?? null ) ? $modal['action_types'] : array();
-	$actions           = array();
+	$submit_text       = design_interera_home_has_value( $modal['submit_text'] ?? '' ) ? $modal['submit_text'] : __( 'Отправить', 'design-interera' );
 	$extra_class       = ! empty( $modal['css_class'] ) ? sanitize_html_class( $modal['css_class'] ) : '';
 
-	foreach ( $action_types as $action_type ) {
-		$action_type = sanitize_key( $action_type );
-
-		if ( in_array( $action_type, array( 'submit', 'call', 'telegram', 'max' ), true ) ) {
-			$actions[] = array(
-				'type'  => $action_type,
-				'label' => 'submit' === $action_type ? ( $modal['submit_text'] ?? '' ) : ( $modal[ 'action_' . $action_type . '_text' ] ?? '' ),
-			);
-		}
-	}
-
-	if ( ! design_interera_home_has_value( $title ) && ! design_interera_home_has_value( $phone_label ) ) {
+	if ( ! design_interera_home_has_value( $title ) && ! design_interera_home_has_value( $phone_label ) && ! $messengers ) {
 		return;
 	}
 	?>
@@ -90,11 +80,34 @@ function design_interera_the_site_modal( $modal ) {
 					</div>
 				<?php endif; ?>
 
-				<?php design_interera_the_form_actions( $actions, 'site-modal__submit button' ); ?>
+				<?php if ( $messengers ) : ?>
+					<div class="site-modal__step">
+						<?php design_interera_home_the_text( 'span', 'site-modal__step-label', $messenger_label ); ?>
+						<div class="site-modal__messengers">
+							<?php foreach ( $messengers as $index => $messenger ) : ?>
+								<label class="site-modal__messenger<?php echo ! empty( $messenger['selected'] ) ? ' site-modal__messenger--selected' : ''; ?>">
+									<input
+										class="site-modal__messenger-input"
+										type="radio"
+										name="messenger"
+										value="<?php echo esc_attr( $messenger['value'] ); ?>"
+										<?php checked( ! empty( $messenger['selected'] ) || 0 === $index ); ?>
+									>
+									<?php if ( ! empty( $messenger['icon'] ) ) : ?>
+										<?php design_interera_the_image( $messenger['icon'], 'thumbnail', array( 'class' => 'site-modal__messenger-icon', 'alt' => '' ) ); ?>
+									<?php endif; ?>
+									<span class="site-modal__messenger-label"><?php echo esc_html( $messenger['label'] ); ?></span>
+								</label>
+							<?php endforeach; ?>
+						</div>
+					</div>
+				<?php endif; ?>
 
 				<?php if ( $show_privacy ) : ?>
 					<?php design_interera_home_the_privacy_checkbox( $privacy_text ); ?>
 				<?php endif; ?>
+
+				<button class="site-modal__submit button" type="submit"><?php echo esc_html( $submit_text ); ?></button>
 			</form>
 		</div>
 	</div>

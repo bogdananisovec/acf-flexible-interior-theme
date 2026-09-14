@@ -1346,7 +1346,7 @@
 	 * именно после него возникает пауза, в которой люди уходят.
 	 * ============================================================== */
 	var outro = null;
-	var OUTRO_IMAGE = 'https://demo-interiors.example.com/wp-content/uploads/demo-outro.webp';
+	var OUTRO_IMAGE = 'https://dizaininteriera.ru/wp-content/uploads/2026/06/image-1163-639x1024.webp';
 
 	function createOutro() {
 		if (document.querySelector('[data-hero-outro]')) {

@@ -1,58 +1,43 @@
-# ACF Flexible Interior Theme
+# Interior Design — Custom WordPress Theme
 
-English | [Deutsch](README.de.md)
+An editor-controlled interior-design website with reusable page sections and scroll-driven visual storytelling.
 
-## Overview
+[Deutsch](README.de.md) · [Developer portfolio](https://portfolio.bogdananisovec.workers.dev/)
 
-ACF Flexible Interior Theme is a sanitized custom WordPress theme portfolio case focused on reusable ACF Flexible Content sections, editor-friendly content management, responsive frontend implementation, and performance-aware asset loading.
+![Project preview](docs/preview-1.webp)
 
-This repository is a sanitized portfolio version. Client-specific data, credentials, production endpoints and proprietary content have been removed or replaced with demo values.
+![Project preview](docs/preview-2.webp)
 
-## My Role
+## My contribution
 
-I implemented the theme architecture, ACF section rendering system, reusable template parts, responsive frontend behavior, AJAX/form handling, and animation/performance decisions for a commercial WordPress build.
+I implemented the WordPress theme, ACF architecture, responsive frontend, animations and lead routing. A designer supplied approximately 80% of the visual design.
 
-## Key Features
+## Features
 
-- ACF Flexible Content driven page architecture.
-- Reusable PHP section templates and helper functions.
-- Global settings and shared UI patterns.
-- Responsive frontend with conditional assets.
-- GSAP/Lenis interaction layer preserved as code, with production frame assets reduced for public demo use.
-- AJAX/forms and modal UI patterns.
+- ACF Flexible Content and shared site settings.
+- Reusable templates for services, projects, reviews and content pages.
+- Canvas/image-sequence scroll animation and alternative hero layouts.
+- Editor-managed content and configurable enquiry routing.
 
-## Tech Stack
+## Stack and structure
 
-WordPress, PHP, ACF, JavaScript, AJAX, GSAP, Lenis, GLightbox, CSS, responsive frontend implementation.
+WordPress, PHP, ACF Pro, JavaScript, CSS
 
-## What This Repository Demonstrates
+`acf/` holds field exports; `inc/` holds rendering/integration logic; `assets/` contains frontend media and styles.
 
-- Custom WordPress theme architecture rather than a static visual template.
-- ACF-driven page building with reusable render logic.
-- Figma-to-WordPress style implementation with responsive section systems.
-- Frontend performance decisions such as conditional enqueueing and reduced public media payload.
+## Local setup
 
-## Architecture / Implementation
+1. Install WordPress and your own licensed copy of ACF Pro.
+2. Place the theme under `wp-content/themes/acf-flexible-interior-theme` and activate it.
+3. Sync/import the JSON field groups from `acf/`.
+4. Create demo pages, assign templates, set menus and populate the ACF content. No database or customer uploads are included.
 
-- `functions.php` registers theme setup and conditional assets.
-- `inc/` contains helpers, post types, forms, ACF utilities, and section renderers.
-- `template-parts/` contains reusable section and content templates.
-- `acf/` contains sanitized ACF JSON field groups.
-- `assets/` contains frontend CSS/JS and minimal demo media.
-- `ARCHITECTURE.md` documents the original technical structure.
+## Validation
 
-## Setup
+PHP syntax and ACF JSON parsing were checked. Reconstructing a complete site requires editor content and a WordPress runtime.
 
-1. Copy the theme into `wp-content/themes/acf-flexible-interior-theme`.
-2. Install and activate ACF Pro in the local WordPress environment.
-3. Activate the theme.
-4. Import/sync ACF JSON from the `acf/` directory.
-5. Add synthetic demo pages and media before taking screenshots.
+## Scope of this public copy
 
-## Screenshots
+The repo contains the theme source, not a one-click clone of the production database. The standalone [CRM plugin](https://github.com/bogdananisovec/wp-lead-crm-messenger) is presented separately. Legacy relay URLs use reserved example domains.
 
-Not included. Production media and client-specific visuals were removed or reduced. Use a demo WordPress install with synthetic content for screenshots.
-
-## Notes
-
-The repository intentionally keeps the theme architecture and frontend implementation while removing private CRM integration code, production endpoints, and heavy media sequences.
+This is a standalone portfolio source copy. Production databases, credentials, customer records and local runtime data are excluded. Third-party packages and assets retain their respective rights; their inclusion does not imply authorship.

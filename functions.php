@@ -167,7 +167,8 @@ function design_interera_scripts() {
 	$hero_static_style_path = get_template_directory() . '/assets/css/hero-static.css';
 	$is_home_sections_page  = design_interera_is_home_sections_page();
 
-	wp_enqueue_style( 'design-interera-style', get_stylesheet_uri(), array(), _S_VERSION );
+	wp_enqueue_style( 'design-interera-fonts', get_template_directory_uri() . '/assets/fonts/stylesheet.css', array(), _S_VERSION );
+	wp_enqueue_style( 'design-interera-style', get_stylesheet_uri(), array( 'design-interera-fonts' ), _S_VERSION );
 	if ( $is_home_sections_page ) {
 		wp_enqueue_style(
 			'design-interera-hero-scroll',
@@ -377,6 +378,14 @@ require get_template_directory() . '/inc/modals.php';
  * Lead capture and notifications.
  */
 require get_template_directory() . '/inc/leads.php';
+
+/**
+ * Optional Lead CRM and messenger bridge.
+ *
+ * Remove this require to disable CRM, Telegram deep links, webhook and
+ * manager replies without touching the base lead form flow.
+ */
+require get_template_directory() . '/inc/lead-crm/bootstrap.php';
 
 /**
  * Custom post types and taxonomies.

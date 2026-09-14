@@ -1546,6 +1546,35 @@ function design_interera_home_the_quiz_options( $options, $group_name = 'hero_qu
 }
 
 /**
+ * Normalize a quiz messenger label to the CRM channel value.
+ *
+ * @param string $label Messenger label.
+ * @return string
+ */
+function design_interera_home_get_quiz_messenger_value( $label ) {
+	$label = trim( wp_strip_all_tags( (string) $label ) );
+	$lower = function_exists( 'mb_strtolower' ) ? mb_strtolower( $label, 'UTF-8' ) : strtolower( $label );
+
+	if ( preg_match( '/(звон|телефон|phone|call)/u', $lower ) ) {
+		return 'phone';
+	}
+
+	if ( false !== strpos( $lower, 'telegram' ) || false !== strpos( $lower, 'телеграм' ) || 'tg' === $lower ) {
+		return 'telegram';
+	}
+
+	if ( 'max' === $lower || 'макс' === $lower || false !== strpos( $lower, ' max' ) ) {
+		return 'max';
+	}
+
+	if ( false !== strpos( $lower, 'whatsapp' ) || false !== strpos( $lower, 'вотсап' ) || false !== strpos( $lower, 'ватсап' ) ) {
+		return 'whatsapp';
+	}
+
+	return sanitize_title( $label );
+}
+
+/**
  * Render final quiz messenger choices.
  *
  * @param array $messengers Messenger rows.
@@ -1560,7 +1589,7 @@ function design_interera_home_the_quiz_messengers( $messengers, $group_name = 'h
 	<div class="hero__quiz-messengers">
 		<?php foreach ( $messengers as $messenger ) : ?>
 			<label class="hero__quiz-messenger<?php echo ! empty( $messenger['is_selected'] ) ? ' hero__quiz-messenger--selected' : ''; ?>">
-				<input class="hero__quiz-messenger-input" type="radio" name="<?php echo esc_attr( $group_name ); ?>" value="<?php echo esc_attr( sanitize_title( $messenger['label'] ?? '' ) ); ?>" <?php checked( ! empty( $messenger['is_selected'] ) ); ?>>
+				<input class="hero__quiz-messenger-input" type="radio" name="<?php echo esc_attr( $group_name ); ?>" value="<?php echo esc_attr( design_interera_home_get_quiz_messenger_value( $messenger['label'] ?? '' ) ); ?>" <?php checked( ! empty( $messenger['is_selected'] ) ); ?>>
 				<?php if ( ! empty( $messenger['icon'] ) ) : ?>
 					<?php design_interera_the_image( $messenger['icon'], 'thumbnail', array( 'class' => 'hero__quiz-messenger-icon' ) ); ?>
 				<?php endif; ?>
@@ -1747,11 +1776,6 @@ function design_interera_home_the_quiz_steps( $steps, $section = array() ) {
 		$final_messengers = $legacy_final_step['messengers'];
 	}
 
-	$legacy_final_actions = design_interera_home_get_quiz_form_actions( $final_messengers );
-	$final_form_settings  = array(
-		'action_types' => is_array( $section['quiz_final_action_types'] ?? null ) ? $section['quiz_final_action_types'] : array(),
-	);
-	$final_actions        = design_interera_home_get_selected_form_actions( $final_form_settings, $legacy_final_actions );
 	$show_final_privacy   = ! array_key_exists( 'quiz_final_show_privacy', $section ) || ! empty( $section['quiz_final_show_privacy'] );
 	$final_privacy_text   = $section['quiz_final_privacy_text'] ?? '';
 
@@ -1766,7 +1790,7 @@ function design_interera_home_the_quiz_steps( $steps, $section = array() ) {
 		return;
 	}
 
-	$final_button = design_interera_get_lead_submit_text( $final_button );
+	$final_button = design_interera_home_has_value( $final_button ) ? $final_button : __( 'Отправить', 'design-interera' );
 	?>
 	<div class="hero__quiz-steps">
 		<?php foreach ( $steps as $index => $step ) : ?>
@@ -1826,19 +1850,15 @@ function design_interera_home_the_quiz_steps( $steps, $section = array() ) {
 						</div>
 					<?php endif; ?>
 
-					<?php if ( design_interera_home_has_value( $final_button ) ) : ?>
-						<?php if ( ! $show_final_privacy ) : ?>
-							<input type="hidden" name="privacy_optional" value="1">
-						<?php endif; ?>
-						<?php if ( $final_actions ) : ?>
-							<?php design_interera_the_form_actions( $final_actions, 'hero__quiz-submit site-modal__submit button' ); ?>
-						<?php else : ?>
-							<?php design_interera_the_messenger_submit_actions( 'hero__quiz-submit site-modal__submit button' ); ?>
-						<?php endif; ?>
-						<?php if ( $show_final_privacy ) : ?>
-							<?php design_interera_home_the_privacy_checkbox( $final_privacy_text, 'hero__quiz-privacy' ); ?>
-						<?php endif; ?>
+					<?php design_interera_home_the_quiz_messengers( $final_messengers, 'messenger' ); ?>
+
+					<?php if ( ! $show_final_privacy ) : ?>
+						<input type="hidden" name="privacy_optional" value="1">
+					<?php else : ?>
+						<?php design_interera_home_the_privacy_checkbox( $final_privacy_text, 'hero__quiz-privacy' ); ?>
 					<?php endif; ?>
+
+					<button class="hero__quiz-submit site-modal__submit button" type="submit"><?php echo esc_html( $final_button ); ?></button>
 				</form>
 			</div>
 		<?php endif; ?>
