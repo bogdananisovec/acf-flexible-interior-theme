@@ -2,7 +2,7 @@
 
 An editor-controlled interior-design website with reusable page sections and scroll-driven visual storytelling.
 
-[Deutsch](README.de.md) · [Developer portfolio](https://portfolio.bogdananisovec.workers.dev/)
+[Deutsch](README.de.md) · [Developer portfolio](https://bohdan-anisovets.com/) · [View project](https://bohdan-anisovets.com/projects/interior/)
 
 ![Project preview](docs/preview-1.webp)
 
