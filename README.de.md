@@ -2,7 +2,7 @@
 
 Individuelles WordPress-Theme für eine Interior-Design-Website mit flexibel pflegbaren Inhalten.
 
-[English / Setup / Validierung](README.md) · [Portfolio](https://portfolio.bogdananisovec.workers.dev/)
+[English / Setup / Validierung](README.md) · [Portfolio](https://bohdan-anisovets.com/) · [Projekt ansehen](https://bohdan-anisovets.com/projects/interior/)
 
 ## Mein Beitrag
 
