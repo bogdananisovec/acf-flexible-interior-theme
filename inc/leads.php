@@ -68,10 +68,8 @@ function design_interera_handle_lead_submission() {
 	}
 
 	$email_sent    = design_interera_send_lead_email( $lead_id, $form_data );
-	$telegram_sent = false;
 
 	update_post_meta( $lead_id, '_lead_email_sent', $email_sent ? '1' : '0' );
-	update_post_meta( $lead_id, '_lead_telegram_sent', $telegram_sent ? '1' : '0' );
 
 	$success_message = ! empty( $form_data['success_message'] )
 		? $form_data['success_message']
@@ -467,6 +465,20 @@ function design_interera_lead_admin_columns( $columns ) {
 add_filter( 'manage_design_lead_posts_columns', 'design_interera_lead_admin_columns' );
 
 /**
+ * Read the asynchronous CRM result at display time. A bot link alone is not a delivery.
+ */
+function design_interera_telegram_delivery_label( $post_id ) {
+	if ( get_post_meta( $post_id, '_lead_crm_manager_card_message_id', true )
+		|| get_post_meta( $post_id, '_lead_telegram_sent', true ) ) {
+		return __( 'Telegram: да', 'design-interera' );
+	}
+	if ( get_post_meta( $post_id, '_lead_crm_topic_error', true ) ) {
+		return __( 'Telegram: ошибка', 'design-interera' );
+	}
+	return __( 'Telegram: нет подтверждения', 'design-interera' );
+}
+
+/**
  * Render lead admin columns.
  *
  * @param string $column  Column name.
@@ -515,7 +527,7 @@ function design_interera_render_lead_admin_column( $column, $post_id ) {
 
 	if ( 'lead_delivery' === $column ) {
 		$email    = get_post_meta( $post_id, '_lead_email_sent', true ) ? __( 'Email: да', 'design-interera' ) : __( 'Email: нет', 'design-interera' );
-		$telegram = get_post_meta( $post_id, '_lead_telegram_sent', true ) ? __( 'Telegram: да', 'design-interera' ) : __( 'Telegram: нет', 'design-interera' );
+		$telegram = design_interera_telegram_delivery_label( $post_id );
 		echo esc_html( $email . ', ' . $telegram );
 	}
 }

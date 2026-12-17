@@ -34,6 +34,8 @@ WordPress, PHP, ACF Pro, JavaScript, CSS
 
 ## Validation
 
+Run `php tests/sections.php` to check the ACF layout callbacks in `inc/sections/` and the Telegram delivery labels. The admin column reads the CRM manager card ID when available and preserves legacy delivery records.
+
 PHP syntax and ACF JSON parsing were checked. Reconstructing a complete site requires editor content and a WordPress runtime.
 
 ## Scope of this public copy
